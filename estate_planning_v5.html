@@ -1,0 +1,387 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Georgia, serif; background: #0d1117; color: #e8e6df; min-height: 100vh; }
+
+.top-bar { background: #0d1117; border-bottom: 1px solid #2a3545; padding: 1rem 2rem; display: flex; align-items: center; }
+.logo { font-size: 1.1rem; color: #c9a84c; font-style: italic; }
+.tagline { font-size: 0.75rem; color: #5a6070; margin-left: auto; font-family: Arial, sans-serif; }
+
+.nav {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1.25rem 2rem;
+  flex-wrap: wrap;
+  background: #111820;
+  border-bottom: 2px solid #c9a84c;
+}
+
+.nav button {
+  all: unset;
+  display: inline-block;
+  background-color: #0d1117 !important;
+  border: 2px solid #c9a84c !important;
+  color: #c9a84c !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  letter-spacing: 0.03em;
+}
+.nav button:hover {
+  background-color: #c9a84c22 !important;
+}
+.nav button.active {
+  background-color: #c9a84c !important;
+  color: #000 !important;
+}
+
+.content { padding: 2rem; max-width: 900px; font-family: Arial, sans-serif; }
+.section { display: none; }
+.section.active { display: block; }
+
+.gold-line { width: 40px; height: 2px; background: #c9a84c; margin-bottom: 1rem; }
+.section-title { font-family: Georgia, serif; font-size: 1.8rem; color: #e8e6df; margin-bottom: 0.4rem; }
+.section-subtitle { font-size: 0.85rem; color: #5a6070; line-height: 1.6; margin-bottom: 2rem; }
+
+.card { background: #141921; border: 1px solid #2a3545; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.25rem; }
+.card-title { font-size: 0.85rem; font-weight: 700; color: #c9a84c; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+.checklist-item { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.65rem 0; border-bottom: 1px solid #1e2a38; cursor: pointer; }
+.checklist-item:last-child { border-bottom: none; }
+.check-box { width: 18px; height: 18px; border: 2px solid #4a6080; border-radius: 4px; flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; background: #1e2a3a; }
+.checklist-item.checked .check-box { background: #c9a84c; border-color: #c9a84c; }
+.checklist-item.checked .check-box::after { content: '✓'; font-size: 11px; color: #000; font-weight: 900; }
+.item-text { font-size: 0.85rem; color: #a0aabb; line-height: 1.5; }
+.checklist-item.checked .item-text { color: #3a4a5a; text-decoration: line-through; }
+.item-note { font-size: 0.73rem; color: #4a5e72; margin-top: 0.25rem; line-height: 1.4; }
+
+.sub-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: #c9a84c; margin: 1.25rem 0 0.75rem; padding-bottom: 0.4rem; border-bottom: 1px solid #2a3545; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem; }
+.compare-box { background: #141921; border: 1px solid #2a3545; border-radius: 12px; padding: 1.25rem; }
+.compare-box.hl { border-color: #c9a84c77; }
+.compare-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: #c9a84c; margin-bottom: 0.4rem; }
+.compare-title { font-size: 1rem; font-weight: 700; color: #e8e6df; margin-bottom: 0.75rem; }
+.compare-item { font-size: 0.8rem; color: #6a7a90; padding: 0.3rem 0; border-bottom: 1px solid #1e2a38; line-height: 1.4; }
+.compare-item:last-child { border-bottom: none; }
+.compare-item::before { content: '— '; color: #2a3a4a; }
+
+.case-study { background: #0f1824; border: 1px solid #2a3545; border-left: 3px solid #c9a84c; border-radius: 0 8px 8px 0; padding: 1.25rem; margin: 1rem 0; }
+.case-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: #c9a84c; margin-bottom: 0.4rem; }
+.case-title { font-size: 0.9rem; font-weight: 700; color: #e8e6df; margin-bottom: 0.5rem; }
+.case-body { font-size: 0.82rem; color: #7a8a9a; line-height: 1.7; }
+.case-outcome { margin-top: 0.75rem; font-size: 0.8rem; color: #c9a84c; line-height: 1.5; }
+.case-outcome::before { content: 'Lesson: '; font-weight: 700; }
+
+.tip-box { background: #141e10; border: 1px solid #2a3520; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+.tip-box p { font-size: 0.82rem; color: #8a9870; line-height: 1.65; }
+.tip-box strong { color: #c9a84c; }
+
+.rpill { display: inline-block; font-size: 0.66rem; padding: 0.15rem 0.55rem; border-radius: 8px; margin-left: 0.5rem; vertical-align: middle; }
+.rh { background: #3a1515; color: #e06060; border: 1px solid #5a2020; }
+.rm { background: #2a2a10; color: #c9a84c; border: 1px solid #4a4520; }
+
+.asset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem; }
+.asset-tag { background: #141921; border: 1px solid #2a3545; border-radius: 8px; padding: 0.75rem; }
+.asset-cat { font-size: 0.63rem; text-transform: uppercase; letter-spacing: 0.1em; color: #c9a84c; margin-bottom: 0.3rem; }
+.asset-name { font-size: 0.8rem; color: #8a9aaa; line-height: 1.4; }
+
+.trust-card { background: #141921; border: 1px solid #2a3545; border-radius: 10px; padding: 1.25rem; margin-bottom: 0.75rem; display: flex; gap: 1rem; }
+.trust-icon { width: 36px; height: 36px; border-radius: 50%; background: #1e2a3a; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; }
+.trust-name { font-size: 0.9rem; font-weight: 700; color: #e8e6df; margin-bottom: 0.3rem; }
+.trust-desc { font-size: 0.8rem; color: #5a6a7a; line-height: 1.5; margin-bottom: 0.5rem; }
+.trust-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.trust-tag { font-size: 0.66rem; padding: 0.15rem 0.5rem; border-radius: 5px; background: #1e2a3a; color: #6a8aaa; border: 1px solid #2a3f55; }
+
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem; }
+.stat-card { background: #141921; border: 1px solid #2a3545; border-radius: 12px; padding: 1.5rem 1rem; text-align: center; }
+.stat-num { font-family: Georgia, serif; font-size: 1.8rem; color: #c9a84c; }
+.stat-label { font-size: 0.7rem; color: #5a6070; margin-top: 0.3rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+.pillar-row { display: flex; align-items: center; gap: 1rem; padding: 0.8rem; background: #0d1117; border: 1px solid #2a3545; border-radius: 8px; cursor: pointer; margin-bottom: 0.5rem; }
+.pillar-row:hover { border-color: #c9a84c55; }
+.pillar-num { width: 30px; height: 30px; border-radius: 50%; background: #1e2a3a; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; color: #c9a84c; font-weight: 700; flex-shrink: 0; }
+.pillar-label { font-size: 0.85rem; font-weight: 700; color: #d0d8e8; }
+.pillar-sub { font-size: 0.73rem; color: #4a5e72; }
+.pillar-arrow { margin-left: auto; color: #c9a84c; }
+
+@media (max-width: 600px) {
+  .two-col, .three-col { grid-template-columns: 1fr; }
+  .content, .nav { padding: 1rem; }
+  .top-bar { padding: 0.75rem 1rem; }
+}
+</style>
+
+<div class="top-bar">
+  <div class="logo">Estate Planning Toolkit · Singapore</div>
+  <div class="tagline">Client-Facing Reference Guide</div>
+</div>
+
+<div class="nav" id="nav">
+  <button onclick="show('overview')" class="active">Overview</button>
+  <button onclick="show('lpa')">LPA</button>
+  <button onclick="show('will')">Will</button>
+  <button onclick="show('assets')">Schedule of Assets</button>
+  <button onclick="show('trust')">Trusts</button>
+  <button onclick="show('cases')">Case Studies</button>
+  <button onclick="show('gaps')">Common Gaps</button>
+</div>
+
+<div class="content">
+
+<!-- OVERVIEW -->
+<div id="overview" class="section active">
+  <div class="gold-line"></div>
+  <div class="section-title">Estate Planning at a Glance</div>
+  <div class="section-subtitle">Walk clients through each pillar of a complete estate plan under Singapore law.</div>
+  <div class="three-col">
+    <div class="stat-card"><div class="stat-num">5</div><div class="stat-label">Core pillars</div></div>
+    <div class="stat-card"><div class="stat-num">2–6</div><div class="stat-label">Weeks to complete</div></div>
+    <div class="stat-card"><div class="stat-num">67%</div><div class="stat-label">Have no will</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">The 5 Pillars</div>
+    <div class="pillar-row" onclick="show('lpa')"><div class="pillar-num">1</div><div><div class="pillar-label">Lasting Power of Attorney (LPA)</div><div class="pillar-sub">Decision-making when you lose mental capacity</div></div><div class="pillar-arrow">→</div></div>
+    <div class="pillar-row" onclick="show('will')"><div class="pillar-num">2</div><div><div class="pillar-label">Will / Testament</div><div class="pillar-sub">Asset distribution after death, guardianship of minors</div></div><div class="pillar-arrow">→</div></div>
+    <div class="pillar-row" onclick="show('assets')"><div class="pillar-num">3</div><div><div class="pillar-label">Schedule of Assets</div><div class="pillar-sub">Complete inventory of all assets and liabilities</div></div><div class="pillar-arrow">→</div></div>
+    <div class="pillar-row" onclick="show('trust')"><div class="pillar-num">4</div><div><div class="pillar-label">Trust Structures</div><div class="pillar-sub">Advanced protection, control, and tax planning</div></div><div class="pillar-arrow">→</div></div>
+    <div class="pillar-row" onclick="show('gaps')"><div class="pillar-num">5</div><div><div class="pillar-label">Nominations & Common Gaps</div><div class="pillar-sub">CPF, insurance, SRS — assets outside the Will</div></div><div class="pillar-arrow">→</div></div>
+  </div>
+  <div class="case-study">
+    <div class="case-label">Why this matters</div>
+    <div class="case-title">Without a plan, the law decides — not you.</div>
+    <div class="case-body">Under the Intestate Succession Act, if a married person with children dies without a Will, the spouse receives 50% and children split the remaining 50%. For HDB flat owners, this can force an unwanted sale.</div>
+  </div>
+</div>
+
+<!-- LPA -->
+<div id="lpa" class="section">
+  <div class="gold-line"></div>
+  <div class="section-title">Lasting Power of Attorney</div>
+  <div class="section-subtitle">Protects your client while alive — covers mental incapacity. Governed by the Mental Capacity Act (Cap. 177A).</div>
+  <div class="two-col">
+    <div class="compare-box">
+      <div class="compare-label">Form 1 — Standard</div>
+      <div class="compare-title">General Powers</div>
+      <div class="compare-item">Covers personal welfare AND property/financial decisions</div>
+      <div class="compare-item">Donee has broad, general authority</div>
+      <div class="compare-item">Suitable for most individuals</div>
+      <div class="compare-item">Lower cost to prepare</div>
+      <div class="compare-item">Less flexibility to customise restrictions</div>
+    </div>
+    <div class="compare-box hl">
+      <div class="compare-label">Form 2 — Customised</div>
+      <div class="compare-title">Tailored Powers</div>
+      <div class="compare-item">Grantor specifies exact scope of authority</div>
+      <div class="compare-item">Can exclude certain decisions (e.g. sale of home)</div>
+      <div class="compare-item">Can set conditions or restrictions</div>
+      <div class="compare-item">Requires a Certificate Issuer (CI)</div>
+      <div class="compare-item">Suitable for complex family situations</div>
+    </div>
+  </div>
+  <div class="tip-box"><p><strong>Analogy for clients:</strong> Think of an LPA like instructions you set up before a surgery. If something goes wrong and you can't make decisions, you've already told the doctors and bank exactly who speaks for you — and what they can or cannot do. Without it, your family applies to Court — months of delay and thousands in fees.</p></div>
+  <div class="card">
+    <div class="card-title">LPA Checklist</div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Client's NRIC / Singpass login (for online application at Office of Public Guardian)</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Choose Donee(s) — authorised to act on your behalf</div><div class="item-note">Must be 21+, not bankrupt for financial matters. Can be family or professional.</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Decide: Joint donees (must act together) or Joint-and-several (can act independently)</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Choose a Certificate Issuer (CI) — lawyer, psychiatrist, or accredited doctor</div><div class="item-note">CI certifies the client understands and is not being pressured.</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Decide scope: Personal welfare, Property & financial affairs, or both</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Notify relevant parties: Banks, insurance companies, CPF Board</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Lodge with Office of Public Guardian (OPG) — fee: S$75 (SC/PR)</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Review every 3–5 years or after major life changes (divorce, donee's death)</div></div></div>
+  </div>
+  <div class="case-study">
+    <div class="case-label">Case Study — LPA</div>
+    <div class="case-title">Mr Tan, 58, suffers a stroke and has no LPA.</div>
+    <div class="case-body">His wife wants to sell their investment property to fund his medical care. Without an LPA, she cannot sign on his behalf. The family must apply for Deputyship — 4–6 months and $5,000–$15,000 in legal fees. During this time, no one can access his accounts.</div>
+    <div class="case-outcome">An LPA costs under $200 and takes 2 weeks. Deputyship costs 50–75x more and takes months.</div>
+  </div>
+</div>
+
+<!-- WILL -->
+<div id="will" class="section">
+  <div class="gold-line"></div>
+  <div class="section-title">Will / Testament</div>
+  <div class="section-subtitle">Governs asset distribution after death. Governed by the Wills Act (Cap. 352). Note: CPF, insurance nominations, and joint assets do NOT flow through a Will.</div>
+  <div class="card">
+    <div class="card-title">Will Checklist</div>
+    <div class="sub-label">Validity Requirements</div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Testator must be at least 21 years old</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Will must be in writing (typed or handwritten)</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Signed at the end by the testator</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Two witnesses present and signing — neither can be a beneficiary</div><div class="item-note">Witnesses who are beneficiaries will have their gifts voided.</div></div></div>
+    <div class="sub-label">Executor Appointment</div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Appoint at least one Executor (ideally two)</div><div class="item-note">Must be 21+, of sound mind. Can be a beneficiary.</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Appoint a Substitute Executor in case primary predeceases</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Inform executors and confirm they are willing to act</div></div></div>
+    <div class="sub-label">Guardian (if children under 21)</div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Appoint a Guardian for minor children</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Confirm guardian's willingness before naming them</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Consider a Trustee to manage assets until children reach a specified age</div><div class="item-note">Without a Trust, children receive the full inheritance at 21.</div></div></div>
+    <div class="sub-label">Asset Distribution</div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Specify distribution of each asset (by name, percentage, or category)</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Include a Residuary Clause — covers assets not specifically mentioned</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Review HDB flat distribution — consider ABSD implications for co-owners</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Address Muslim inheritance law (Faraid) if applicable</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Include survivorship clause — what if a beneficiary predeceases the testator?</div></div></div>
+    <div class="sub-label">Storage & Review</div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Store Will safely — with lawyer, safe deposit box, or Will registry</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Inform executor(s) of the Will's location</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Review every 3–5 years or after marriage, divorce, birth, or major asset change</div><div class="item-note">Marriage revokes a previous Will in Singapore. A new Will must be made after marriage.</div></div></div>
+  </div>
+  <div class="tip-box"><p><strong>Key reminder:</strong> CPF savings, insurance payouts (with nomination), and jointly-owned property do NOT pass through the Will. Handle these separately via CPF nominations, insurance nominations, and property ownership structure.</p></div>
+  <div class="case-study">
+    <div class="case-label">Case Study — Property in Will</div>
+    <div class="case-title">HDB flat left in equal shares to two children</div>
+    <div class="case-body">Mr Lim left his $650,000 HDB flat equally to both children. Child A lives there and wants to keep it. Child B owns a private condo and wants to sell. To buy out Child B's 50% share ($325,000), Child A must pay 20% ABSD — approximately $65,000. Neither can afford this. The flat is sold against both their wishes.</div>
+    <div class="case-outcome">Structure the Will with a right of first refusal, or leave the flat to the occupying child with a cash legacy to the other. Always model ABSD impact before drafting.</div>
+  </div>
+</div>
+
+<!-- ASSETS -->
+<div id="assets" class="section">
+  <div class="gold-line"></div>
+  <div class="section-title">Schedule of Assets</div>
+  <div class="section-subtitle">A complete inventory of everything the client owns and owes. Without this, executors spend months and thousands chasing accounts.</div>
+  <div class="tip-box"><p><strong>Analogy for clients:</strong> Imagine leaving your family a treasure hunt with no map. They know there's treasure — but don't know how many chests, where they're buried, or which keys open which lock. A Schedule of Assets is the map. Without it, your executor must write to every bank, insurer, and agency in Singapore — costing months and thousands in fees.</p></div>
+  <div class="card">
+    <div class="card-title">Why it is essential</div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Saves executor time — no blanket letters needed to all banks and insurers</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Prevents assets from being forgotten — especially digital assets and overseas accounts</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Helps family understand the full picture before probate</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Clarifies which assets fall under the Will vs nominations or joint ownership</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Update annually and after every major acquisition or disposal</div></div></div>
+  </div>
+  <div style="font-size:0.78rem;color:#c9a84c;margin:1.5rem 0 0.75rem;text-transform:uppercase;letter-spacing:0.08em;">Items to include:</div>
+  <div class="asset-grid">
+    <div class="asset-tag"><div class="asset-cat">Real Property</div><div class="asset-name">HDB flat, private property, overseas real estate, commercial units</div></div>
+    <div class="asset-tag"><div class="asset-cat">Bank Accounts</div><div class="asset-name">Savings, current, fixed deposit — all local and overseas banks</div></div>
+    <div class="asset-tag"><div class="asset-cat">Digital Banking</div><div class="asset-name">GXS, Trust Bank, Wise, Revolut, PayNow-linked accounts</div></div>
+    <div class="asset-tag"><div class="asset-cat">CPF Accounts</div><div class="asset-name">OA, SA, MA, RA — distributed by nomination, not Will</div></div>
+    <div class="asset-tag"><div class="asset-cat">Insurance Policies</div><div class="asset-name">Life, endowment, ILPs — include policy numbers and insurers</div></div>
+    <div class="asset-tag"><div class="asset-cat">Investments</div><div class="asset-name">CDP/SGX shares, Moomoo, Tiger, IBKR, unit trusts, bonds</div></div>
+    <div class="asset-tag"><div class="asset-cat">SRS Account</div><div class="asset-name">Supplementary Retirement Scheme — note nomination status</div></div>
+    <div class="asset-tag"><div class="asset-cat">Business Interests</div><div class="asset-name">Sole proprietorships, LLP, private company shares, partnerships</div></div>
+    <div class="asset-tag"><div class="asset-cat">Digital Assets</div><div class="asset-name">Crypto wallet addresses, seed phrases, NFTs, digital businesses</div></div>
+    <div class="asset-tag"><div class="asset-cat">Vehicles</div><div class="asset-name">Car, motorcycle — include LTA details and outstanding loans</div></div>
+    <div class="asset-tag"><div class="asset-cat">Valuables</div><div class="asset-name">Jewellery, watches, art, antiques — include valuations</div></div>
+    <div class="asset-tag"><div class="asset-cat">Overseas Assets</div><div class="asset-name">Foreign accounts, property, shares — may need separate probate</div></div>
+    <div class="asset-tag"><div class="asset-cat">Loans & Liabilities</div><div class="asset-name">Mortgage, personal loans, credit card debt, guarantees</div></div>
+    <div class="asset-tag"><div class="asset-cat">Memberships</div><div class="asset-name">Country club, golf clubs — may have significant resale value</div></div>
+    <div class="asset-tag"><div class="asset-cat">Intellectual Property</div><div class="asset-name">Patents, trademarks, royalties, domain names, online businesses</div></div>
+    <div class="asset-tag"><div class="asset-cat">Monies Owed</div><div class="asset-name">Loans given to friends or family, outstanding receivables</div></div>
+  </div>
+  <div class="case-study" style="margin-top:1.25rem;">
+    <div class="case-label">Case Study — Schedule of Assets</div>
+    <div class="case-title">Executor spends 8 months and $12,000 tracking accounts</div>
+    <div class="case-body">Mdm Wong passed away with no Schedule of Assets. Her executor wrote formally to 11 banks, 6 insurers, 3 brokers, and 2 overseas institutions. Each required a death certificate, Grant of Probate, and letter of administration. The process took 8 months and $12,000. A GrabPay wallet of $3,400 was never recovered.</div>
+    <div class="case-outcome">A one-page spreadsheet updated annually would have saved 8 months and $12,000. It is the highest-value, lowest-effort document in estate planning.</div>
+  </div>
+</div>
+
+<!-- TRUST -->
+<div id="trust" class="section">
+  <div class="gold-line"></div>
+  <div class="section-title">Trust Structures</div>
+  <div class="section-subtitle">A trust separates legal ownership from beneficial ownership — giving control over how and when assets are distributed, even long after death. Governed by the Trustees Act (Cap. 337).</div>
+  <div class="tip-box"><p><strong>Analogy for clients:</strong> A Will says "give everything to my children." A Trust is like hiring a manager with a rulebook: "Hold this money. Give my daughter $2,000/month. Pay for my son's education. Release the rest when they each turn 30." The rules survive your death and cannot be overridden.</p></div>
+  <div class="trust-card"><div class="trust-icon">🏛️</div><div><div class="trust-name">Testamentary Trust</div><div class="trust-desc">Created within a Will — takes effect only upon death. Holds assets for minor children or dependants with special needs.</div><div class="trust-tags"><span class="trust-tag">Created in Will</span><span class="trust-tag">Probate required</span><span class="trust-tag">Most common</span><span class="trust-tag">Low cost</span></div></div></div>
+  <div class="trust-card"><div class="trust-icon">📋</div><div><div class="trust-name">Inter Vivos (Living) Trust</div><div class="trust-desc">Created during the settlor's lifetime. Assets transferred immediately. Bypasses probate and useful for asset protection.</div><div class="trust-tags"><span class="trust-tag">Active during lifetime</span><span class="trust-tag">Bypasses probate</span><span class="trust-tag">Higher setup cost</span></div></div></div>
+  <div class="trust-card"><div class="trust-icon">🔒</div><div><div class="trust-name">Discretionary Trust</div><div class="trust-desc">Trustee has discretion over how and when to distribute. Ideal when beneficiaries' needs cannot be predicted.</div><div class="trust-tags"><span class="trust-tag">Flexible distributions</span><span class="trust-tag">Asset protection</span><span class="trust-tag">Trustee discretion</span></div></div></div>
+  <div class="trust-card"><div class="trust-icon">📅</div><div><div class="trust-name">Fixed Trust</div><div class="trust-desc">Beneficiaries receive a fixed, predetermined share. No trustee discretion. Used when the settlor wants certainty.</div><div class="trust-tags"><span class="trust-tag">Pre-determined shares</span><span class="trust-tag">Less flexibility</span><span class="trust-tag">Clear outcome</span></div></div></div>
+  <div class="trust-card"><div class="trust-icon">🧠</div><div><div class="trust-name">Special Needs Trust</div><div class="trust-desc">Cares for a beneficiary with mental or physical disability without affecting eligibility for government assistance.</div><div class="trust-tags"><span class="trust-tag">Disability planning</span><span class="trust-tag">Long-term care</span><span class="trust-tag">MSF considerations</span></div></div></div>
+  <div class="trust-card"><div class="trust-icon">🌏</div><div><div class="trust-name">Private Family Trust</div><div class="trust-desc">Holds significant assets across generations for HNW families. Singapore: no capital gains tax, stable legal framework, strong asset protection.</div><div class="trust-tags"><span class="trust-tag">HNW families</span><span class="trust-tag">Multi-generational</span><span class="trust-tag">Tax efficient</span><span class="trust-tag">Min. $1M+</span></div></div></div>
+  <div class="card" style="margin-top:1.25rem;">
+    <div class="card-title">What to prepare for a Trust</div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Identify assets to be placed in trust — property, investments, cash, business interests</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Appoint a Trustee — individual or corporate (licensed trust company)</div><div class="item-note">Corporate trustees recommended for large estates — regulated, no conflict of interest.</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Name beneficiaries clearly — with conditions or ages if applicable</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Draft the Trust Deed — trustee powers, distribution rules, and duration</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Consider a Protector — a third party who oversees the trustee</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Transfer assets into the trust — legal title must be transferred, not just named</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Review stamp duty implications for Singapore property transferred into trust</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Keep records of all assets settled and trustee decisions made</div></div></div>
+  </div>
+  <div class="case-study">
+    <div class="case-label">Case Study — Trust</div>
+    <div class="case-title">Parents leave $2M to 19-year-old without a trust</div>
+    <div class="case-body">Both parents passed away in an accident. Their $2M estate went to their only son, aged 19. Without a testamentary trust, he received everything at 21. Within 4 years the money was largely depleted. A discretionary trust releasing funds at 25, 30, and 35 would have preserved the wealth.</div>
+    <div class="case-outcome">For clients with minor children, always discuss a testamentary trust. It is one of the most impactful planning tools available.</div>
+  </div>
+</div>
+
+<!-- CASE STUDIES -->
+<div id="cases" class="section">
+  <div class="gold-line"></div>
+  <div class="section-title">Case Studies</div>
+  <div class="section-subtitle">Real-world scenarios to illustrate the cost of inaction — and the value of a thorough planner.</div>
+  <div class="case-study"><div class="case-label">Case Study 1 — HDB & ABSD</div><div class="case-title">Equal inheritance forces a $65,000 ABSD bill</div><div class="case-body">Mr and Mrs Chen's Will split their $650,000 HDB flat equally between two daughters. Daughter A lives in the flat; Daughter B owns a private condo. To buy out Daughter B's 50% share ($325,000), Daughter A faces 20% ABSD — $65,000. Neither can afford it. The flat is sold against both their wishes.</div><div class="case-outcome">Always model ABSD impact before drafting. Leave the flat to the occupying child with a compensating cash legacy to the other.</div></div>
+  <div class="case-study"><div class="case-label">Case Study 2 — CPF Nomination</div><div class="case-title">$380,000 in CPF goes to intestacy, not the spouse</div><div class="case-body">Mr Rahman made no CPF nomination. He passed at 62 with $380,000 in CPF. Under intestacy, his wife received only 50% ($190,000). The children's shares (two were minors) went to the Public Trustee with fees deducted.</div><div class="case-outcome">CPF nominations take 20 minutes online and cost nothing. They are one of the most frequently missed items in estate planning.</div></div>
+  <div class="case-study"><div class="case-label">Case Study 3 — Digital Assets</div><div class="case-title">$45,000 in crypto lost — no wallet details left behind</div><div class="case-body">A tech entrepreneur passed away with crypto across two hardware wallets. His Will referenced "my crypto investments" but seed phrases were not documented. Non-custodial wallet assets were unrecoverable. $45,000 permanently lost.</div><div class="case-outcome">Seed phrases must be stored securely with the Will or in a vault. Never on cloud storage. Include digital asset instructions in the Schedule of Assets.</div></div>
+  <div class="case-study"><div class="case-label">Case Study 4 — No LPA</div><div class="case-title">Family cannot access accounts during father's dementia</div><div class="case-body">Mr Goh, 71, was diagnosed with dementia. His son needed to pay nursing home fees of $4,500/month but could not access his $200,000 savings. Deputyship took 5 months and $8,000 in legal fees.</div><div class="case-outcome">An LPA costs under $200 and takes 2 weeks. It cannot be made after losing capacity — act early.</div></div>
+  <div class="case-study"><div class="case-label">Case Study 5 — Muslim Estate & Faraid</div><div class="case-title">Disabled sibling receives nothing under intestacy</div><div class="case-body">Mr Yusof passed intestate. Under Faraid, his wife received 1/8; children and parents received fixed shares. His disabled sibling — whom he intended to provide for — received nothing. Faraid does not provide for siblings when there are children.</div><div class="case-outcome">A Faraid-compliant Will allows specific bequests up to 1/3 of the estate to non-heirs. Hibah (lifetime gifts) can also be used alongside a Will.</div></div>
+</div>
+
+<!-- COMMON GAPS -->
+<div id="gaps" class="section">
+  <div class="gold-line"></div>
+  <div class="section-title">Common Gaps & Add-Ons</div>
+  <div class="section-subtitle">Items frequently missed by clients — and by less thorough planners. Use these to differentiate your service.</div>
+  <div class="card">
+    <div class="card-title">Nomination Reviews <span class="rpill rh">High Risk if Missed</span></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">CPF Nomination — confirm it's in place and reflects current wishes</div><div class="item-note">A nomination made 20 years ago may name a deceased or estranged person.</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Insurance Policy Nomination — revocable vs irrevocable nominations</div><div class="item-note">Irrevocable nominations cannot be changed without the nominee's consent.</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">SRS Account Nomination — often forgotten; no nomination = intestacy</div></div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Property Ownership Structure <span class="rpill rm">Review Recommended</span></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Joint Tenancy — passes by survivorship, NOT through Will</div><div class="item-note">A joint tenant's share passes automatically to the surviving owner, bypassing the Will.</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Tenancy in Common — each party's share passes through their Will or intestacy</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Confirm ownership structure for each property and whether it aligns with intent</div></div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Business Succession <span class="rpill rh">High Risk if Missed</span></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Does the business have a buy-sell agreement for when a partner dies?</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Is there a keyman life insurance policy to fund the buyout?</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Review Articles of Association for share transfer restrictions</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Who will run the business during the probate period?</div></div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Advanced Directives & Healthcare <span class="rpill rm">Often Overlooked</span></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Advance Medical Directive (AMD) — instructs doctors not to use extraordinary life-sustaining treatment in terminal illness</div><div class="item-note">Separate from LPA. Registered with MOH. No legal fees required.</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Organ donation — register with MOH online</div></div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Post-Death Administration</div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Letter of wishes — non-binding guide to executor on personal wishes and funeral preferences</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Funeral pre-planning — burial or cremation, funeral home, prepaid plan</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Digital legacy — social media instructions, email and password access</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Notify family of key document locations: Will, LPA, insurance policies, property deeds</div></div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Overseas & Cross-Border</div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Overseas property may require a separate Will in that country</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">Overseas bank accounts — confirm each foreign bank's deceased access requirements</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">PRs and foreigners — check home country's forced heirship rules</div></div></div>
+    <div class="checklist-item" onclick="toggle(this)"><div class="check-box"></div><div><div class="item-text">US persons — US estate tax applies on worldwide assets</div></div></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('#nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const labels = ['overview','lpa','will','assets','trust','cases','gaps'];
+  const idx = labels.indexOf(id);
+  if (idx > -1) document.querySelectorAll('#nav button')[idx].classList.add('active');
+  window.scrollTo(0,0);
+}
+function toggle(el) { el.classList.toggle('checked'); }
+</script>
